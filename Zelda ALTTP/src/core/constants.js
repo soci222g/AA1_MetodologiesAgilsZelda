@@ -31,6 +31,15 @@ export const LEVEL_SIZE =
     LEVEL1_HEIGHT: 800   // 25 * 32
 };
 
+export const INVENTORY =
+{
+    RUPEES: {KEY:'inventoryRupees', START:0, MAX:999},
+    BOMBS: {KEY:'inventoryBombs', START:0, MAX:10},
+    ARROWS: {KEY:'inventoryArrows', START:0, MAX:30},
+    MAGIC: {KEY:'inventoryMagic', START:128, MAX:128}, // 128 is a full bar
+    KEYS: {KEY:'inventoryKeys', START:0, MAX:9}
+};
+
 export const PHYSICS = 
 {
     TYPE:'arcade',
