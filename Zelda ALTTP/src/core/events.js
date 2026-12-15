@@ -13,14 +13,11 @@ export const EVENTS =
     *   this.game.events.emit(EVENTS.HERO_READY, this.hero);
     */
     HERO_READY: 'hero:ready',
-    /**
-    * Se emite cuando el jugador recoge una gema.
-    * payload: (value: number)
-    *
-    * Ejemplo (en Gem.getGem):
-    *   this.scene.game.events.emit(EVENTS.GEM_COLLECTED, this.value ?? 1);
-    */
-    GEM_COLLECTED: 'gem:collected',
+    RUPEES_CHANGED: 'rupees:changed', // payload: (amount)
+    BOMBS_CHANGED: 'bombs:changed',   // payload: (amount)
+    ARROWS_CHANGED: 'arrows:changed', // payload: (amount)
+    MAGIC_CHANGED: 'magic:changed',   // payload: (amount)
+    KEYS_CHANGED: 'keys:changed',     // payload: (amount)
     /**
     * Se emite cuando el héroe recibe daño.
     * payload: (amount: number)

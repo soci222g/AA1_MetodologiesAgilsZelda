@@ -1,5 +1,6 @@
-import { HUD } from '../core/constants.js';
+import { HUD, INVENTORY } from '../core/constants.js';
 import { EVENTS } from '../core/events.js';
+import { Inventory } from '../core/Inventory.js';
 
 export class Hud extends Phaser.Scene
 {
@@ -25,8 +26,6 @@ export class Hud extends Phaser.Scene
 
         const wide = this.scale.width/HUD.SCALE;
 
-        this.gems = 0;
-
         this.add.image(20,15,'frameUI')
         .setOrigin(0);
 
@@ -36,28 +35,85 @@ export class Hud extends Phaser.Scene
         this.add.image(wide-78,15,'lifeUI')
         .setOrigin(0);
 
-        this.rupeesUIText = this.add.bitmapText(65,24,'HudFont','000');
-        this.bombsUIText = this.add.bitmapText(97,24,'HudFont','00');
-        this.arrowsUIText = this.add.bitmapText(121,24,'HudFont','00');
-        this.keysUIText = this.add.bitmapText(145,24,'HudFont','0');
+        const inventory = new Inventory(this);
+
+        this.rupees = inventory.getAmount(INVENTORY.RUPEES);
+        this.bombs = inventory.getAmount(INVENTORY.BOMBS);
+        this.arrows = inventory.getAmount(INVENTORY.ARROWS);
+        this.keys = inventory.getAmount(INVENTORY.KEYS);
+
+        this.rupeesUIText = this.add.bitmapText(65,24,'HudFont');
+        this.bombsUIText = this.add.bitmapText(97,24,'HudFont');
+        this.arrowsUIText = this.add.bitmapText(121,24,'HudFont');
+        this.keysUIText = this.add.bitmapText(145,24,'HudFont');
+
+        this.updateRupeesUI();
+        this.updateBombsUI();
+        this.updateArrowsUI();
+        this.updateKeysUI();
 
         this.setListeners();
     }
 
     setListeners()
     {
-        this.game.events.on(EVENTS.GEM_COLLECTED,this.onGemCollected,this);
+        this.game.events.on(EVENTS.RUPEES_CHANGED,this.onRupeesChanged,this);
+        this.game.events.on(EVENTS.BOMBS_CHANGED,this.onBombsChanged,this);
+        this.game.events.on(EVENTS.ARROWS_CHANGED,this.onArrowsChanged,this);
+        this.game.events.on(EVENTS.KEYS_CHANGED,this.onKeysChanged,this);
+
+        this.events.once(Phaser.Scenes.Events.SHUTDOWN,this.removeListeners,this); // game.events outlives the scene
     }
 
-    onGemCollected(_value)
+    removeListeners()
     {
-        this.gems +=_value;
-        localStorage.setItem('actualScore',this.gems);
+        this.game.events.off(EVENTS.RUPEES_CHANGED,this.onRupeesChanged,this);
+        this.game.events.off(EVENTS.BOMBS_CHANGED,this.onBombsChanged,this);
+        this.game.events.off(EVENTS.ARROWS_CHANGED,this.onArrowsChanged,this);
+        this.game.events.off(EVENTS.KEYS_CHANGED,this.onKeysChanged,this);
+    }
+
+    onRupeesChanged(_amount)
+    {
+        this.rupees = _amount;
         this.updateRupeesUI();
     }
 
     updateRupeesUI()
     {
-        this.rupeesUIText.text = ('00'+this.gems).slice(-3);
+        this.rupeesUIText.text = ('00'+this.rupees).slice(-3);
+    }
+
+    onBombsChanged(_amount)
+    {
+        this.bombs = _amount;
+        this.updateBombsUI();
+    }
+
+    updateBombsUI()
+    {
+        this.bombsUIText.text = ('0'+this.bombs).slice(-2);
+    }
+
+    onArrowsChanged(_amount)
+    {
+        this.arrows = _amount;
+        this.updateArrowsUI();
+    }
+
+    updateArrowsUI()
+    {
+        this.arrowsUIText.text = ('0'+this.arrows).slice(-2);
+    }
+
+    onKeysChanged(_amount)
+    {
+        this.keys = _amount;
+        this.updateKeysUI();
+    }
+
+    updateKeysUI()
+    {
+        this.keysUIText.text = String(this.keys);
     }
 }

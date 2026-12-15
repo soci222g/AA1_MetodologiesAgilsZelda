@@ -1,4 +1,5 @@
 import { EVENTS } from '../core/events.js';
+import { INVENTORY } from '../core/constants.js';
 
 export class Gem extends Phaser.Physics.Arcade.Sprite 
 {
@@ -64,7 +65,7 @@ export class Gem extends Phaser.Physics.Arcade.Sprite
         /*this.scene.gems += this.value;
         this.scene.gemUIText.text = 'x'+('0'+this.scene.gems).slice(-2);
         */
-        this.scene.game.events.emit(EVENTS.GEM_COLLECTED, this.value ?? 1);
+        this.scene.inventory.addItem(INVENTORY.RUPEES,this.value ?? 1);
         //Destruir gem
         this.destroy();
     }

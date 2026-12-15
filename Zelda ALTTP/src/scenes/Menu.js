@@ -1,4 +1,5 @@
 import { GAME_SIZE } from "../core/constants.js";
+import { Inventory } from "../core/Inventory.js";
 
 export class Menu extends Phaser.Scene
 {
@@ -173,6 +174,7 @@ export class Menu extends Phaser.Scene
 
     iniciaJuego()
     {
+        new Inventory(this).resetItems();
         this.scene.start('Level1');    
     }
 }

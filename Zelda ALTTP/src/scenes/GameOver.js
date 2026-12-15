@@ -1,4 +1,5 @@
-import { GAME_SIZE } from "../core/constants.js";
+import { GAME_SIZE, INVENTORY } from "../core/constants.js";
+import { Inventory } from "../core/Inventory.js";
 
 export class GameOver extends Phaser.Scene
 {
@@ -17,8 +18,7 @@ export class GameOver extends Phaser.Scene
         //Pintamos el fondo
         this.add.tileSprite(0,0,GAME_SIZE.WIDTH, GAME_SIZE.HEIGHT,'bg').setOrigin(0); 
 
-        //localStorage.setItem('actualScore',this.gems);
-        this.actualScore = localStorage.getItem('actualScore');
+        this.actualScore = new Inventory(this).getAmount(INVENTORY.RUPEES);
 
         this.actualScoreText = this.add.bitmapText
         (

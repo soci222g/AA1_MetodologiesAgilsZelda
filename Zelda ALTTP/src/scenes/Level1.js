@@ -1,5 +1,6 @@
 import { GAME_SIZE, LEVEL_SIZE, HERO } from "../core/constants.js";
 import { EVENTS } from '../core/events.js';
+import { Inventory } from '../core/Inventory.js';
 
 import { Hero } from '../entities/Hero.js';
 import { Door } from '../entities/Door.js';
@@ -83,6 +84,8 @@ export class Level1 extends Phaser.Scene
         //Ponemos -1, ya que phaser lo interpreta como un 0 en el json
         //this.map.setCollisionBetween(1,11,true,true,'level1_layer_walls'); //Funciona pero no siempre será facil un intervalo
         this.walls.setCollisionByExclusion([-1]);
+
+        this.inventory = new Inventory(this);
 
         //this.loadAnimations(); //Cargo todas las aniamciones en el menu
 

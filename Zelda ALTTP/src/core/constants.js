@@ -33,11 +33,11 @@ export const LEVEL_SIZE =
 
 export const INVENTORY =
 {
-    RUPEES: {KEY:'inventoryRupees', START:0, MAX:999},
-    BOMBS: {KEY:'inventoryBombs', START:0, MAX:10},
-    ARROWS: {KEY:'inventoryArrows', START:0, MAX:30},
-    MAGIC: {KEY:'inventoryMagic', START:128, MAX:128}, // 128 is a full bar
-    KEYS: {KEY:'inventoryKeys', START:0, MAX:9}
+    RUPEES: {KEY:'inventoryRupees', EVENT:'RUPEES_CHANGED', START:0, MAX:999},
+    BOMBS: {KEY:'inventoryBombs', EVENT:'BOMBS_CHANGED', START:0, MAX:10},
+    ARROWS: {KEY:'inventoryArrows', EVENT:'ARROWS_CHANGED', START:0, MAX:30},
+    MAGIC: {KEY:'inventoryMagic', EVENT:'MAGIC_CHANGED', START:128, MAX:128}, // 128 is a full bar
+    KEYS: {KEY:'inventoryKeys', EVENT:'KEYS_CHANGED', START:0, MAX:9}
 };
 
 export const HUD =
