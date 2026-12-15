@@ -40,6 +40,11 @@ export const INVENTORY =
     KEYS: {KEY:'inventoryKeys', START:0, MAX:9}
 };
 
+export const HUD =
+{
+    SCALE: 3 // HUD sprites keep the original 256x224 pixels
+};
+
 export const PHYSICS = 
 {
     TYPE:'arcade',

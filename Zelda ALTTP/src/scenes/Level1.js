@@ -193,7 +193,7 @@ export class Level1 extends Phaser.Scene
         //this.cameras.main.startFollow(this.hero);
         //this.cameras.main.setBounds(0,0,LEVEL_SIZE.LEVEL1_WIDTH,LEVEL_SIZE.LEVEL1_HEIGHT);
 
-        this.scene.launch('hud');
+        this.scene.launch('Hud');
 
         this.cameras.main.startFollow(this.hero).setBounds(0,0,
             LEVEL_SIZE.LEVEL1_WIDTH,LEVEL_SIZE.LEVEL1_HEIGHT);
