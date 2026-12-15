@@ -26,7 +26,7 @@ export function buildConfig ({scenes=[]} = {})
         physics:{
             default: PHYSICS.TYPE,
             arcade:{
-                gravity: {y: PHYSICS.GRAVITY},
+                //gravity: {y: PHYSICS.GRAVITY},
                 debug: PHYSICS.DEBUG
             }
         },

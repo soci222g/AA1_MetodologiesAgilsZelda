@@ -1,3 +1,8 @@
+import { EVENTS } from '../core/events.js';
+import { HERO } from '../core/constants.js';
+import { ISPRESSED } from '../Managers/LinkManagers/InputHandler.js';
+
+
 export class Link extends Phaser.Physics.Arcade.Sprite {
     
 
@@ -13,17 +18,15 @@ export class Link extends Phaser.Physics.Arcade.Sprite {
         // Añadir a la escena y habilitar físicas
         this.scene.add.existing(this);
         this.scene.physics.world.enable(this);
-           this.setFrame(0);
+        this.setFrame(0);
+
+        
+            this.cursors = this.scene.input.keyboard.createCursorKeys();
+                console.log(this.cursors);
     }
-    preload()//cargar assets
-    {
-
-
-    }; 
+  
     create(){
 
-
-            this.cursor = this.input.keyboard.createCursorKeys();
 
             this.setColliders();
      }; 
@@ -42,37 +45,40 @@ export class Link extends Phaser.Physics.Arcade.Sprite {
         }
     }
 
-    update(){
+    preUpdate (time,delta)
+    {
+        super.preUpdate(time,delta); 
      
-        if(this.cursors.left.isDown)
+        if(ISPRESSED(this.cursors.left))
         { //ME MUEVO A LA IZQUIERDA
+            console.log('MOVIENDOME A LA IZQUIERDA');
+
             this.body.setVelocityX(-HERO.SPEED); // ← negativo a la izquierda    
             this.setFlipX(true);
            // this.anims.play('run_hero',true);   
         }
-        else if(this.cursors.right.isDown)
+        else if(ISPRESSED(this.cursors.right))
         { //ME MUEVO A LA DERECHA
+            console.log('MOVIENDOME A LA derecha');
             this.body.setVelocityX(HERO.SPEED); 
             this.setFlipX(false);            
             // this.anims.play('run_hero',true);  
         }
         else{
-            this.body.setVelocityY(0);
-            this.anims.stop().setFrame(0);
+            this.body.setVelocityX(0);
         }
 
-        if(this.cursors.Down.isDown)
+        if(ISPRESSED(this.cursors.down))
         { //ME MUEVO A LA IZQUIERDA
-            this.body.setVelocityY(-HERO.SPEED); // ← negativo a la izquierda    
+            this.body.setVelocityY(HERO.SPEED); //   
         }
-        else if(this.cursors.Up.isDown)
+        else if(ISPRESSED(this.cursors.up))
         { //ME MUEVO A LA DERECHA
-            this.body.setVelocityY(HERO.SPEED); 
+            this.body.setVelocityY(-HERO.SPEED); 
         }
         else
         {
             this.body.setVelocityY(0);
-            this.anims.stop().setFrame(0);
         }
 
     }; // updatea los assets

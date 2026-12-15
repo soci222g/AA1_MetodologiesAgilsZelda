@@ -2,6 +2,7 @@ import { GAME_SIZE, LEVEL_SIZE, HERO } from "../core/constants.js";
 import { EVENTS } from '../core/events.js';
 
 import { Hero } from '../entities/Hero.js';
+import {Link} from '../entities/Link.js';
 import { Door } from '../entities/Door.js';
 import { Gem } from '../entities/Gem.js';
 import { Jumper } from '../entities/enemies/Jumper.js';
@@ -105,29 +106,24 @@ export class Level1 extends Phaser.Scene
         console.log(this.entities);
         this.entities.objects.forEach(function(entity)
         {
-            console.log(entity);
             switch(entity.type)
             {
                 case 'Jumper':
                     let _jumper = new Jumper(this,entity.x,entity.y).setOrigin(0.5,1);//entity.type.toLowerCase()
                     _jumper.setHealth(entity.properties[0].value);
-                    console.log('JUMPER CREADO');
                 break;
                 case 'Slime':
                     let _slime = new Slime(this,entity.x,entity.y);//entity.type.toLowerCase()
                     _slime.setHealth(entity.properties[0].value);
-                    console.log('SLIME CREADO');
                 break;
                 case 'Door':
                     let _door = new Door(this,entity.x,entity.y).setOrigin(0.5,1);//entity.type.toLowerCase()
                     _door.openDoor();
-                    console.log('PUERTA CREADA');
                     if(!entity.properties[0].value)
                     {
                         //console.log(this.hero);
-                        this.hero = new Hero(this,entity.x,entity.y,'hero').setOrigin(0.5,1);
+                        this.Link = new Link(this,entity.x,entity.y - 50,'Link').setOrigin(0.5,1);
                         //this.hero.body.reset(entity.x,entity.y);
-                        console.log('HERO CREADO');
                     }
                 break;
                 case 'Gem':
@@ -136,12 +132,11 @@ export class Level1 extends Phaser.Scene
                 break;
 
                 default:
-                    console.log('Entidad no reconocida');
                 break;
             }
         },this);
 
-        this.game.events.emit(EVENTS.HERO_READY, this.hero);
+        this.game.events.emit(EVENTS.HERO_READY, this.Link);
         /*
         this.healthUI = this.add.sprite(10,10,'healthUI',HERO.MAX_LIVES)
         .setOrigin(0)
@@ -195,7 +190,7 @@ export class Level1 extends Phaser.Scene
 
         this.scene.launch('hud');
 
-        this.cameras.main.startFollow(this.hero).setBounds(0,0,
+        this.cameras.main.startFollow(this.Link).setBounds(0,0,
             LEVEL_SIZE.LEVEL1_WIDTH,LEVEL_SIZE.LEVEL1_HEIGHT);
 
     }
