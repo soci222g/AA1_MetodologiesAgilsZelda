@@ -1,6 +1,8 @@
-import { HUD, INVENTORY } from '../core/constants.js';
+import { DIALOG, HUD, INVENTORY } from '../core/constants.js';
 import { EVENTS } from '../core/events.js';
 import { Inventory } from '../core/Inventory.js';
+
+import { DialogBox } from './DialogBox.js';
 
 export class Hud extends Phaser.Scene
 {
@@ -15,9 +17,11 @@ export class Hud extends Phaser.Scene
         this.load.image('frameUI','frameUI.png');
         this.load.image('keyUI','keyUI.png');
         this.load.image('lifeUI','lifeUI.png');
+        this.load.image('dialogUI','dialogUI.png');
 
         this.load.setPath('assets/fonts/');
         this.load.bitmapFont('HudFont','hudFont.png','hudFont.fnt');
+        this.load.bitmapFont('DialogFont','dialogFont.png','dialogFont.fnt');
     }
 
     create()
@@ -25,6 +29,7 @@ export class Hud extends Phaser.Scene
         this.cameras.main.setOrigin(0).setZoom(HUD.SCALE); // positions below are original SNES pixels
 
         const wide = this.scale.width/HUD.SCALE;
+        const high = this.scale.height/HUD.SCALE;
 
         this.add.image(20,15,'frameUI')
         .setOrigin(0);
@@ -52,6 +57,8 @@ export class Hud extends Phaser.Scene
         this.updateBombsUI();
         this.updateArrowsUI();
         this.updateKeysUI();
+
+        this.dialogBox = new DialogBox(this,(wide-DIALOG.WIDTH)/2,high-DIALOG.HEIGHT-DIALOG.PADDING);
 
         this.time.addEvent
         ({

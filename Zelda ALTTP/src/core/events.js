@@ -18,6 +18,8 @@ export const EVENTS =
     ARROWS_CHANGED: 'arrows:changed', // payload: (amount)
     MAGIC_CHANGED: 'magic:changed',   // payload: (amount)
     KEYS_CHANGED: 'keys:changed',     // payload: (amount)
+    DIALOG_OPENED: 'dialog:opened',   // payload: (text)
+    DIALOG_CLOSED: 'dialog:closed',   // no payload
     /**
     * Se emite cuando el héroe recibe daño.
     * payload: (amount: number)

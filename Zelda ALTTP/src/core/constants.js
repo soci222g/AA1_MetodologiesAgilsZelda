@@ -46,6 +46,15 @@ export const HUD =
     RUPEE_DELAY: 16 // ms per rupee while the counter rolls
 };
 
+export const DIALOG =
+{
+    WIDTH: 190,
+    HEIGHT: 62,
+    PADDING: 8,
+    LINES: 3,
+    LETTER_DELAY: 40
+};
+
 export const PHYSICS = 
 {
     TYPE:'arcade',
