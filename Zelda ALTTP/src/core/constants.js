@@ -42,7 +42,8 @@ export const INVENTORY =
 
 export const HUD =
 {
-    SCALE: 3 // HUD sprites keep the original 256x224 pixels
+    SCALE: 3, // HUD sprites keep the original 256x224 pixels
+    RUPEE_DELAY: 16 // ms per rupee while the counter rolls
 };
 
 export const PHYSICS = 

@@ -38,6 +38,7 @@ export class Hud extends Phaser.Scene
         const inventory = new Inventory(this);
 
         this.rupees = inventory.getAmount(INVENTORY.RUPEES);
+        this.shownRupees = this.rupees;
         this.bombs = inventory.getAmount(INVENTORY.BOMBS);
         this.arrows = inventory.getAmount(INVENTORY.ARROWS);
         this.keys = inventory.getAmount(INVENTORY.KEYS);
@@ -51,6 +52,14 @@ export class Hud extends Phaser.Scene
         this.updateBombsUI();
         this.updateArrowsUI();
         this.updateKeysUI();
+
+        this.time.addEvent
+        ({
+            delay:HUD.RUPEE_DELAY,
+            callback:this.rollRupees,
+            callbackScope:this,
+            loop:true
+        });
 
         this.setListeners();
     }
@@ -76,12 +85,20 @@ export class Hud extends Phaser.Scene
     onRupeesChanged(_amount)
     {
         this.rupees = _amount;
-        this.updateRupeesUI();
+    }
+
+    rollRupees()
+    {
+        if(this.shownRupees!=this.rupees)
+        {
+            this.shownRupees +=Math.sign(this.rupees-this.shownRupees);
+            this.updateRupeesUI();
+        }
     }
 
     updateRupeesUI()
     {
-        this.rupeesUIText.text = ('00'+this.rupees).slice(-3);
+        this.rupeesUIText.text = ('00'+this.shownRupees).slice(-3);
     }
 
     onBombsChanged(_amount)
