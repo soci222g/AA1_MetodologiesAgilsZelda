@@ -122,7 +122,7 @@ export class Level1 extends Phaser.Scene
                     if(!entity.properties[0].value)
                     {
                         //console.log(this.hero);
-                        this.Link = new Link(this,entity.x,entity.y - 50,'Link').setOrigin(0.5,1);
+                        this.Link = new Link(this,entity.x,entity.y - 50,'link_walk_down').setOrigin(0.5,1);
                         //this.hero.body.reset(entity.x,entity.y);
                     }
                 break;
