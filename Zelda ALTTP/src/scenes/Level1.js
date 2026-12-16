@@ -137,6 +137,13 @@ export class Level1 extends Phaser.Scene
         },this);
 
         this.game.events.emit(EVENTS.HERO_READY, this.Link);
+
+        //Cuando Link muere, vamos a GameOver (ALTTP-18)
+        this.game.events.once(EVENTS.HERO_DIED, this.onLinkDied, this);
+        this.events.once('shutdown', () =>
+        {
+            this.game.events.off(EVENTS.HERO_DIED, this.onLinkDied, this);
+        });
         /*
         this.healthUI = this.add.sprite(10,10,'healthUI',HERO.MAX_LIVES)
         .setOrigin(0)
@@ -193,6 +200,11 @@ export class Level1 extends Phaser.Scene
         this.cameras.main.startFollow(this.Link).setBounds(0,0,
             LEVEL_SIZE.LEVEL1_WIDTH,LEVEL_SIZE.LEVEL1_HEIGHT);
 
+    }
+
+    onLinkDied()
+    {
+        this.scene.start('GameOver');
     }
 /*
     loadAnimations()

@@ -1,6 +1,16 @@
-import { EVENTS } from '../core/events.js';
-import { HERO } from '../core/constants.js';
-import { ISPRESSED } from '../Managers/LinkManagers/InputHandler.js';
+import { LINK } from '../core/constants.js';
+import { LinkInput } from '../Managers/LinkManagers/LinkInput.js';
+import { StateManager } from '../Managers/LinkManagers/StateManager.js';
+import { LinkHitbox } from '../core/LinkCore/LinkHitbox.js';
+import { PlayerStates } from '../core/LinkCore/PlayerStates.js';
+import { IdleMoveState } from '../core/LinkCore/states/IdleMoveState.js';
+import { InteractState } from '../core/LinkCore/states/InteractState.js';
+import { AttackState } from '../core/LinkCore/states/AttackState.js';
+import { ChargeState } from '../core/LinkCore/states/ChargeState.js';
+import { SpinAttackState } from '../core/LinkCore/states/SpinAttackState.js';
+import { UseItemState } from '../core/LinkCore/states/UseItemState.js';
+import { TakingDamageState } from '../core/LinkCore/states/TakingDamageState.js';
+import { DeadState } from '../core/LinkCore/states/DeadState.js';
 
 
 export class Link extends Phaser.Physics.Arcade.Sprite {
@@ -20,23 +30,49 @@ export class Link extends Phaser.Physics.Arcade.Sprite {
         this.scene.physics.world.enable(this);
         this.setFrame(0);
 
-        
-            this.cursors = this.scene.input.keyboard.createCursorKeys();
-                console.log(this.cursors);
+        //Estado del Link
+        this.health = LINK.MAX_HEALTH;
+        this.facing = { x: 0, y: 1 };   // hacia dónde mira (abajo)
+        this.interactTarget = null;     // objeto/NPC con el que puede interactuar
+
+        //Colisiones (create() no lo llama Phaser en los sprites)
+        this.setColliders();
+
+        //Hitbox de ataque (la activan los estados)
+        this.hitbox = new LinkHitbox(this.scene, this);
+        this.once(Phaser.GameObjects.Events.DESTROY, () => this.hitbox.destroy());
+
+        //Máquina de estados (ALTTP-18)
+        // OJO: no usar this.input, Phaser lo usa para la interactividad del GameObject
+        this.linkInput = new LinkInput(this.scene);
+        this.stateManager = new StateManager();
+        this.registerStates();
+        this.stateManager.start(PlayerStates.IDLE_MOVE);
     }
-  
-    create(){
 
-
-            this.setColliders();
-     }; 
-
+    registerStates()
+    {
+        const states =
+        {
+            [PlayerStates.IDLE_MOVE]:     IdleMoveState,
+            [PlayerStates.INTERACT]:      InteractState,
+            [PlayerStates.ATTACK]:        AttackState,
+            [PlayerStates.CHARGE]:        ChargeState,
+            [PlayerStates.SPIN_ATTACK]:   SpinAttackState,
+            [PlayerStates.USE_ITEM]:      UseItemState,
+            [PlayerStates.TAKING_DAMAGE]: TakingDamageState,
+            [PlayerStates.DEAD]:          DeadState
+        };
+        Object.entries(states).forEach(([_key, _StateClass]) =>
+        {
+            this.stateManager.register(_key, new _StateClass(this, this.linkInput));
+        });
+    }
 
     setColliders()
     {
         if(this.scene.walls)
-        {//Por si hemos instanciado al Hero antes de crear la capa walls
-            //Asignamos físicas del Hero
+        {//Por si hemos instanciado al Link antes de crear la capa walls
             this.scene.physics.add.collider
             (
                 this,
@@ -45,49 +81,41 @@ export class Link extends Phaser.Physics.Arcade.Sprite {
         }
     }
 
+    /** Lo usarán los objetos/NPC (por overlap) para avisar de que se puede interactuar. */
+    setInteractTarget(_target)
+    {
+        this.interactTarget = _target;
+    }
+
+    canInteract()
+    {
+        return this.interactTarget !== null;
+    }
+
+    /**
+    * Callback de colisión que ya registra BaseEnemy.onHeroReady.
+    * @param {Phaser.GameObjects.GameObject} _enemy
+    */
+    hitHero(_enemy, _link)
+    {
+        const dir = new Phaser.Math.Vector2(this.x - _enemy.x, this.y - _enemy.y).normalize();
+        this.takeDamage(1, { x: dir.x, y: dir.y });
+    }
+
+    /**
+    * Pide un cambio forzado a TakingDamage. Si el estado actual no se puede
+    * interrumpir (Spin, Interact, TakingDamage, Dead), no pasa nada.
+    */
+    takeDamage(_amount, _knockbackDir)
+    {
+        return this.stateManager.forceChange(PlayerStates.TAKING_DAMAGE,
+            { amount: _amount, knockbackDir: _knockbackDir });
+    }
+
     preUpdate (time,delta)
     {
         super.preUpdate(time,delta); 
-     
-        if(ISPRESSED(this.cursors.left))
-        { //ME MUEVO A LA IZQUIERDA
-            console.log('MOVIENDOME A LA IZQUIERDA');
-
-            this.body.setVelocityX(-HERO.SPEED); // ← negativo a la izquierda    
-            this.setFlipX(true);
-            this.anims.play('walk_side_link',true);
-        }
-        else if(ISPRESSED(this.cursors.right))
-        { //ME MUEVO A LA DERECHA
-            console.log('MOVIENDOME A LA derecha');
-            this.body.setVelocityX(HERO.SPEED); 
-            this.setFlipX(false);
-            this.anims.play('walk_side_link',true);
-        }
-        else{
-            this.body.setVelocityX(0);
-        }
-
-        if(ISPRESSED(this.cursors.down))
-        { //ME MUEVO A LA IZQUIERDA
-            this.body.setVelocityY(HERO.SPEED); //
-            this.anims.play('walk_down_link',true);
-        }
-        else if(ISPRESSED(this.cursors.up))
-        { //ME MUEVO A LA DERECHA
-            this.body.setVelocityY(-HERO.SPEED);
-            this.anims.play('walk_up_link',true);
-        }
-        else
-        {
-            this.body.setVelocityY(0);
-        }
-
-        if(this.body.velocity.x==0
-           && this.body.velocity.y==0)
-        {
-            this.anims.stop().setFrame(0); // first frame of the last direction's sheet
-        }
-
+        this.linkInput.update();
+        this.stateManager.update(time,delta);
     }; // updatea los assets
 }
