@@ -55,7 +55,25 @@ export const DIALOG =
     LETTER_DELAY: 40
 };
 
-export const PHYSICS = 
+export const AUDIO =
+{
+    MUSIC_VOLUME: .5,
+    SFX_VOLUME: 1,
+    MUSIC:
+    {
+        MENU: 'menuMusic',
+        LEVEL1: 'level1Music',
+        GAME_OVER: 'gameOverMusic'
+    },
+    LOOPED_MUSIC: ['level1Music'], // the rest of the music plays once
+    SFX:
+    {
+        HURT: 'hurtSfx',
+        DIALOG: 'dialogSfx'
+    }
+};
+
+export const PHYSICS =
 {
     TYPE:'arcade',
     GRAVITY: 1000,

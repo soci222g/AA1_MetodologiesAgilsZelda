@@ -1,4 +1,5 @@
-import { GAME_SIZE, INVENTORY } from "../core/constants.js";
+import { AUDIO, GAME_SIZE, INVENTORY } from "../core/constants.js";
+import { EVENTS } from "../core/events.js";
 import { Inventory } from "../core/Inventory.js";
 
 export class GameOver extends Phaser.Scene
@@ -48,5 +49,7 @@ export class GameOver extends Phaser.Scene
         )
         .setCenterAlign()
         .setOrigin(.5);
+
+        this.game.events.emit(EVENTS.MUSIC_PLAY,AUDIO.MUSIC.GAME_OVER);
     }
 }
