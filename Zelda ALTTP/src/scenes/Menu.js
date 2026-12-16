@@ -1,4 +1,5 @@
-import { GAME_SIZE } from "../core/constants.js";
+import { AUDIO, GAME_SIZE } from "../core/constants.js";
+import { EVENTS } from "../core/events.js";
 import { Inventory } from "../core/Inventory.js";
 
 export class Menu extends Phaser.Scene
@@ -29,6 +30,15 @@ export class Menu extends Phaser.Scene
 
         this.load.setPath('assets/fonts/');
         this.load.bitmapFont('UIFont','pixelFont.png','pixelFont.fnt');
+
+        this.load.setPath('assets/audio/music');
+        this.load.audio('menuMusic','menuMusic.mp3');
+        this.load.audio('level1Music','level1Music.mp3');
+        this.load.audio('gameOverMusic','gameOverMusic.mp3');
+
+        this.load.setPath('assets/audio/sfx');
+        this.load.audio('hurtSfx','hurtSfx.mp3');
+        this.load.audio('dialogSfx','dialogSfx.mp3');
     }
 
     create()
@@ -89,6 +99,7 @@ export class Menu extends Phaser.Scene
 
         this.heroBehaviour();
 
+        this.game.events.emit(EVENTS.MUSIC_PLAY,AUDIO.MUSIC.MENU);
     }
 
     heroBehaviour()

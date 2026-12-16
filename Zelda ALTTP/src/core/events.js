@@ -20,6 +20,9 @@ export const EVENTS =
     KEYS_CHANGED: 'keys:changed',     // payload: (amount)
     DIALOG_OPENED: 'dialog:opened',   // payload: (text)
     DIALOG_CLOSED: 'dialog:closed',   // no payload
+    MUSIC_PLAY: 'music:play',         // payload: (key)
+    MUSIC_STOP: 'music:stop',         // no payload
+    SFX_PLAY: 'sfx:play',             // payload: (key)
     /**
     * Se emite cuando el héroe recibe daño.
     * payload: (amount: number)

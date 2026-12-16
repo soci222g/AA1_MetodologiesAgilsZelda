@@ -1,4 +1,4 @@
-import { GAME_SIZE, LEVEL_SIZE, HERO } from "../core/constants.js";
+import { AUDIO, GAME_SIZE, LEVEL_SIZE, HERO } from "../core/constants.js";
 import { EVENTS } from '../core/events.js';
 import { Inventory } from '../core/Inventory.js';
 
@@ -197,6 +197,8 @@ export class Level1 extends Phaser.Scene
         //this.cameras.main.setBounds(0,0,LEVEL_SIZE.LEVEL1_WIDTH,LEVEL_SIZE.LEVEL1_HEIGHT);
 
         this.scene.launch('Hud');
+
+        this.game.events.emit(EVENTS.MUSIC_PLAY,AUDIO.MUSIC.LEVEL1);
 
         this.cameras.main.startFollow(this.hero).setBounds(0,0,
             LEVEL_SIZE.LEVEL1_WIDTH,LEVEL_SIZE.LEVEL1_HEIGHT);
