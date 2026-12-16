@@ -28,9 +28,9 @@ export class Menu extends Phaser.Scene
         this.load.spritesheet('link_walk_down','link_walk_down.png',
         {frameWidth:17,frameHeight:23});
         this.load.spritesheet('link_walk_up','link_walk_up.png',
-        {frameWidth:16,frameHeight:16});
+        {frameWidth:17,frameHeight:23});
         this.load.spritesheet('link_walk_side','link_walk_side.png',
-        {frameWidth:16,frameHeight:16});
+        {frameWidth:17,frameHeight:23});
 
         this.load.setPath('assets/fonts/');
         this.load.bitmapFont('UIFont','pixelFont.png','pixelFont.fnt');
