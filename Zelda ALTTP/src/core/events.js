@@ -23,14 +23,9 @@ export const EVENTS =
     MUSIC_PLAY: 'music:play',         // payload: (key)
     MUSIC_STOP: 'music:stop',         // no payload
     SFX_PLAY: 'sfx:play',             // payload: (key)
-    /**
-    * Se emite cuando el héroe recibe daño.
-    * payload: (amount: number)
-    *
-    * Ejemplo:
-    *   this.game.events.emit(EVENTS.HERO_DAMAGED, healthActual);
-    */
-    HERO_DAMAGED: 'hero:damaged',
+    HERO_DAMAGED: 'hero:damaged',     // payload: (health) in half hearts
+    HERO_HEALED: 'hero:healed',       // payload: (health) in half hearts
+    HERO_MAX_HEALTH_CHANGED: 'hero:maxHealthChanged', // payload: (maxHealth) in half hearts
     /**
     * Se emite cuando el héroe muere.
     * payload: (hero: Hero)

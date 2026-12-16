@@ -46,6 +46,16 @@ export const HUD =
     RUPEE_DELAY: 16 // ms per rupee while the counter rolls
 };
 
+export const HEARTS =
+{
+    START: 3, // Link starts the game with three heart containers
+    MAX: 20,
+    PER_ROW: 10,
+    HALVES: 2, // health is counted in half hearts
+    SIZE: 8, // heart width and gap between hearts
+    HEIGHT: 7
+};
+
 export const DIALOG =
 {
     WIDTH: 190,
