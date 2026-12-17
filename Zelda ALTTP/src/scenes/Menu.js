@@ -27,6 +27,12 @@ export class Menu extends Phaser.Scene
         {frameWidth:32,frameHeight:40});
         this.load.spritesheet('gem','gem.png',
         {frameWidth:32,frameHeight:32});
+        this.load.spritesheet('link_walk_down','link_walk_down.png',
+        {frameWidth:17,frameHeight:23});
+        this.load.spritesheet('link_walk_up','link_walk_up.png',
+        {frameWidth:17,frameHeight:23});
+        this.load.spritesheet('link_walk_side','link_walk_side.png',
+        {frameWidth:17,frameHeight:23});
 
         this.load.setPath('assets/fonts/');
         this.load.bitmapFont('UIFont','pixelFont.png','pixelFont.fnt');
@@ -134,6 +140,33 @@ export class Menu extends Phaser.Scene
             key: 'run_hero',
             frames:this.anims.generateFrameNumbers('hero', 
             {start:2, end: 5}),
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create(
+        {
+            key: 'walk_down_link',
+            frames:this.anims.generateFrameNumbers('link_walk_down',
+            {start:0, end: -1}), // -1 takes every frame in the sheet
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create(
+        {
+            key: 'walk_up_link',
+            frames:this.anims.generateFrameNumbers('link_walk_up',
+            {start:0, end: -1}),
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create(
+        {
+            key: 'walk_side_link',
+            frames:this.anims.generateFrameNumbers('link_walk_side',
+            {start:0, end: -1}),
             frameRate: 10,
             repeat: -1
         });

@@ -101,3 +101,54 @@ export const SCALE =
     AUTO_CENTER: 'CENTER_BOTH', // Phaser.Scale.CENTER_BOTH
     ZOOM: 2                     //Para pixelart: escala lógica x2 sin deformar
 }
+
+/**
+* Link (ALTTP-18). Los tiempos van en milisegundos.
+*/
+export const LINK =
+{
+    SPEED: 200,
+    CHARGE_SPEED: 100,      // se mueve más lento mientras carga el ataque
+    MAX_HEALTH: 6,          // 3 hearts, counted in half hearts like the HUD
+    ATTACK_DURATION: 250,
+    CHARGE_TIME: 1000,      // tiempo para tener la carga completa
+    SPIN_DURATION: 500,
+    USE_ITEM_DURATION: 400,
+    DAMAGE_DURATION: 400,
+    KNOCKBACK_SPEED: 250
+};
+
+/**
+* Hitboxes de ataque del Link, en píxeles.
+*/
+export const LINK_HITBOX =
+{
+    FRONT_WIDTH: 20,    // ancho de la hitbox frontal
+    FRONT_DEPTH: 14,    // cuánto sobresale por delante (espada)
+    ITEM_DEPTH: 24,     // cuánto sobresale por delante (magia / ítem)
+    AROUND_MARGIN: 12   // margen alrededor del Link en el ataque giratorio
+};
+
+/**
+* Teclas del Link (acción → tecla de Phaser).
+*/
+export const LINK_KEYS =
+{
+    ATTACK: 'K',
+    USE_ITEM: 'L',
+    INTERACT: 'I'
+};
+
+/**
+* Colores temporales para ver el estado mientras no haya animaciones.
+*/
+export const LINK_DEBUG_TINT =
+{
+    ATTACK: 0xffff00,
+    CHARGE: 0x00ffff,
+    CHARGE_FULL: 0x0000ff,
+    SPIN_ATTACK: 0xff00ff,
+    USE_ITEM: 0x00ff00,
+    TAKING_DAMAGE: 0xff0000,
+    DEAD: 0x555555
+};
