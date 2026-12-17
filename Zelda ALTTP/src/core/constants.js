@@ -152,3 +152,34 @@ export const LINK_DEBUG_TINT =
     TAKING_DAMAGE: 0xff0000,
     DEAD: 0x555555
 };
+
+export const ENEMY_AI =
+{
+    MAX_HEALTH: 2,
+    PATROL_SPEED: 60,
+    CHASE_SPEED: 90,
+    RETURN_SPEED: 60,
+    SIGHT_RANGE: 120,       // px
+    AREA_RADIUS: 200,       // px around the start position
+    PATROL_DISTANCE: 64,    // px from the start before turning back
+    HOME_TOLERANCE: 4,      // px, close enough to the start
+    LOSE_SIGHT_TIME: 2000,  // ms without seeing Link before returning
+    DAMAGE_DURATION: 300,
+    KNOCKBACK_SPEED: 200,
+    DEATH_DELAY: 300
+};
+
+export const ENEMY_ATTACK =
+{
+    MELEE_RANGE: 20,
+    MELEE_DURATION: 400,
+    RANGED_RANGE: 100,
+    RANGED_DURATION: 600
+};
+
+export const ENEMY_DEBUG_TINT =
+{
+    ATTACK: 0xffff00,
+    TAKING_DAMAGE: 0xff0000,
+    DEAD: 0x555555
+};

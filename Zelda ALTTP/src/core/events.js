@@ -25,6 +25,8 @@ export const EVENTS =
     SFX_PLAY: 'sfx:play',             // payload: (key)
     HERO_DAMAGED: 'hero:damaged',     // payload: (health) in half hearts
     HERO_HEALED: 'hero:healed',       // payload: (health) in half hearts
+    ENEMY_DAMAGED: 'enemy:damaged',   // payload: (enemy)
+    ENEMY_DIED: 'enemy:died',         // payload: (enemy)
     HERO_MAX_HEALTH_CHANGED: 'hero:maxHealthChanged', // payload: (maxHealth) in half hearts
     /**
     * Se emite cuando el héroe muere.
