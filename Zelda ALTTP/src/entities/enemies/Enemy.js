@@ -9,6 +9,7 @@ import { ReturnState } from '../../core/EnemyCore/states/ReturnState.js';
 import { ChaseState } from '../../core/EnemyCore/states/ChaseState.js';
 import { AttackState } from '../../core/EnemyCore/states/AttackState.js';
 import { TakingDamageState } from '../../core/EnemyCore/states/TakingDamageState.js';
+import { StunState } from '../../core/EnemyCore/states/StunState.js';
 import { DeadState } from '../../core/EnemyCore/states/DeadState.js';
 
 // Base for the state-machine enemies. Subclasses override the hooks, never this class.
@@ -92,8 +93,31 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite
         return this.stateManager.forceChange
         (
             EnemyStates.TAKING_DAMAGE,
-            {amount:_amount, knockbackDir:_knockbackDir, from:this.stateManager.currentKey}
+            {amount:_amount, knockbackDir:_knockbackDir, from:this.getInterruptedState()}
         );
+    }
+
+    stun(_duration=ENEMY_AI.STUN_DURATION)
+    {
+        return this.stateManager.forceChange
+        (
+            EnemyStates.STUN,
+            {duration:_duration, from:this.getInterruptedState()}
+        );
+    }
+
+    getInterruptedState()
+    {// A stunned enemy resumes what it was doing before the stun
+        return this.stateManager.current?.returnKey ?? this.stateManager.currentKey;
+    }
+
+    getResumeState(_from)
+    {
+        if(!_from)
+        {
+            return this.getRestState();
+        }
+        return _from===EnemyStates.ATTACK ? EnemyStates.CHASE : _from;
     }
 
     moveTowards(_posX,_posY,_speed)
@@ -162,6 +186,7 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite
             [EnemyStates.CHASE]: ChaseState,
             [EnemyStates.ATTACK]: AttackState,
             [EnemyStates.TAKING_DAMAGE]: TakingDamageState,
+            [EnemyStates.STUN]: StunState,
             [EnemyStates.DEAD]: DeadState
         };
     }

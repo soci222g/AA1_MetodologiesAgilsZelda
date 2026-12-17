@@ -14,7 +14,7 @@ export class TakingDamageState extends IEnemyState
     enter(_data)
     {
         this.elapsed = 0;
-        this.returnKey = this.getReturnKey(_data?.from);
+        this.returnKey = this.enemy.getResumeState(_data?.from);
         const amount = _data?.amount ?? 1;
         const dir = _data?.knockbackDir ?? {x:0, y:0};
 
@@ -39,14 +39,5 @@ export class TakingDamageState extends IEnemyState
             return;
         }
         return this.enemy.health<=0 ? EnemyStates.DEAD : this.returnKey;
-    }
-
-    getReturnKey(_from)
-    {
-        if(!_from)
-        {
-            return this.enemy.getRestState();
-        }
-        return _from===EnemyStates.ATTACK ? EnemyStates.CHASE : _from;
     }
 }

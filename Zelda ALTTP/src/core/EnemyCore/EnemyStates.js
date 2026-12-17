@@ -6,5 +6,6 @@ export const EnemyStates = Object.freeze(
     CHASE: 'chase',
     ATTACK: 'attack',
     TAKING_DAMAGE: 'taking_damage',
+    STUN: 'stun',
     DEAD: 'dead'
 });

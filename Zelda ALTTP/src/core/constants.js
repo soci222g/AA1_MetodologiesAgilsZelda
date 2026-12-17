@@ -150,6 +150,7 @@ export const LINK_DEBUG_TINT =
     SPIN_ATTACK: 0xff00ff,
     USE_ITEM: 0x00ff00,
     TAKING_DAMAGE: 0xff0000,
+    STUN: 0x8888ff,
     DEAD: 0x555555
 };
 
@@ -165,6 +166,7 @@ export const ENEMY_AI =
     HOME_TOLERANCE: 4,      // px, close enough to the start
     LOSE_SIGHT_TIME: 2000,  // ms without seeing Link before returning
     DAMAGE_DURATION: 300,
+    STUN_DURATION: 2000,
     KNOCKBACK_SPEED: 200,
     DEATH_DELAY: 300
 };
@@ -181,5 +183,6 @@ export const ENEMY_DEBUG_TINT =
 {
     ATTACK: 0xffff00,
     TAKING_DAMAGE: 0xff0000,
+    STUN: 0x8888ff,
     DEAD: 0x555555
 };
