@@ -161,7 +161,7 @@ export const ENEMY_AI =
     RETURN_SPEED: 60,
     SIGHT_RANGE: 120,       // px
     AREA_RADIUS: 200,       // px around the start position
-    PATROL_DISTANCE: 64,    // px from the start before turning back
+    PATROL_POINT_TOLERANCE: 2, // px, close enough to a patrol point
     HOME_TOLERANCE: 4,      // px, close enough to the start
     LOSE_SIGHT_TIME: 2000,  // ms without seeing Link before returning
     DAMAGE_DURATION: 300,

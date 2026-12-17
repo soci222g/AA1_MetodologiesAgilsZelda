@@ -27,7 +27,9 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite
         this.health = ENEMY_AI.MAX_HEALTH;
         this.startX = _posX;
         this.startY = _posY;
-        this.direction = 1; // 1 right, -1 left
+        this.patrolPoints = this.createPatrolPoints();
+        this.patrolIndex = 0;
+        this.patrolStep = 1; // 1 forwards, -1 backwards
         this.target = null;
         this.attacks = this.createAttacks();
 
@@ -76,6 +78,13 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite
     setHealth(_value)
     {
         this.health = _value;
+    }
+
+    setPatrolPoints(_points)
+    {
+        this.patrolPoints = _points;
+        this.patrolIndex = 0;
+        this.patrolStep = 1;
     }
 
     takeDamage(_amount,_knockbackDir)
@@ -162,6 +171,11 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite
         return [];
     }
 
+    createPatrolPoints()
+    {
+        return [];
+    }
+
     canSeeTarget()
     {
         return this.isTargetAlive() && this.distanceToTarget()<=ENEMY_AI.SIGHT_RANGE;
@@ -169,25 +183,40 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite
 
     startPatrol()
     {
-        this.body.setVelocityX(ENEMY_AI.PATROL_SPEED*this.direction);
-    }
-
-    howItpatrols()
-    {
-        return Math.abs(this.x-this.startX)>=ENEMY_AI.PATROL_DISTANCE;
+        this.patrol(0);
     }
 
     patrol(_delta)
     {
-        if(this.body.blocked.left || this.body.blocked.right)
-        {
-            this.direction *= -1;
-        }else if(this.howItpatrols())
-        {
-            this.direction = this.x<this.startX ? 1 : -1; // always turn back towards the start
+        if(this.patrolPoints.length===0)
+        {// No points: stays still like a guard
+            this.stopMoving();
+            return;
         }
-        this.flipX = this.direction<0;
-        this.body.setVelocityX(ENEMY_AI.PATROL_SPEED*this.direction);
+
+        const point = this.patrolPoints[this.patrolIndex];
+        if(this.distanceTo(point.x,point.y)<=ENEMY_AI.PATROL_POINT_TOLERANCE)
+        {
+            this.setPosition(point.x,point.y);
+            this.nextPatrolPoint();
+            return;
+        }
+        this.moveTowards(point.x,point.y,ENEMY_AI.PATROL_SPEED);
+    }
+
+    nextPatrolPoint()
+    {
+        if(this.patrolPoints.length<2)
+        {
+            this.stopMoving();
+            return;
+        }
+        const next = this.patrolIndex+this.patrolStep;
+        if(next<0 || next>=this.patrolPoints.length)
+        {// At either end, walk the route backwards: 1,2,3,2,1...
+            this.patrolStep *= -1;
+        }
+        this.patrolIndex += this.patrolStep;
     }
 
     meleeStrike(_target)
