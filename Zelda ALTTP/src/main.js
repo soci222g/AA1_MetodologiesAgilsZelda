@@ -7,6 +7,7 @@ import {buildConfig} from './core/config.js';
 import { Menu } from './scenes/Menu.js';
 import { Level1 } from './scenes/Level1.js';
 import { GameOver } from './scenes/GameOver.js';
+import { LinkHouseScene } from './scenes/LinkHouse.js';
 import { Hud } from './ui/Hud.js';
 import { AudioManager } from './audio/AudioManager.js';
 
@@ -15,6 +16,7 @@ const game = new Phaser.Game(
         scenes:[
             //Boot, //Escena de precarga
             Menu,
+            LinkHouseScene,
             Level1,
             Hud,   //lanzar en paralelo la escena de UI
             GameOver,
